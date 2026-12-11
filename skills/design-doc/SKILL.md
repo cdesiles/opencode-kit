@@ -29,15 +29,19 @@ body  { margin: 0; background: white; }
 }
 ```
 
-For flowing documents, drop the fixed `.page` and set `@page { margin: 22mm }` with a `max-width: 66ch` column. Paper size: A4 unless the person is clearly American, Letter if so. If they gave a size, use theirs.
+For flowing documents (the default), drop the fixed `.page` and use `reference/readable.css` as-is — it already has its print rules. Paper size: A4 unless the person is clearly American, Letter if so. If they gave a size, use theirs.
 
-## Type
+## Type & look (readability first)
 
-- Body 11–12pt, line-height 1.5–1.6. Never below 10.5pt for anything that must be read.
-- Measure 60–75 characters. Wider than that and the eye loses the line.
-- One text family for body, optionally a second for headings. Same pairing as the design system if there is one.
-- Headings sized by a scale, with the top-level heading noticeably larger — 28–36pt — not 14pt bold.
-- Emphasis via weight and space, not colour alone. A document that prints in greyscale must still read.
+Default style = `reference/readable.css` (inline it in a `<style>` tag). Screen-first, prints fine. Copy it, don't reinvent:
+
+- **System sans** (`-apple-system, Inter, Roboto…`), never serif body. Body 16px, line-height 1.6, near-black `#0f172a` on soft `#f8fafc` background.
+- **Sizes in px**: h1 30px, subtitle 16px muted, h2 20px with 40px top space, h3 15px, tables 14px, small labels 12px uppercase.
+- **Container** max-width 1040px; prose stays readable because content sits in cards, tables and grids, not one long wall.
+- **Chunk everything**: `.card` (white, 1px border, 12px radius), `.grid-2` for side-by-side comparisons, `.callout` / `.callout-warn` for the key takeaway, `.badge-*` (delete/modify/create/keep) for status, `.flow` nodes + arrows for sequences.
+- **Tables**: bordered + rounded, grey uppercase header, 10px 14px cell padding.
+- **Colour carries meaning only** (red = risk/before, green = good/after, amber = warn, blue = accent) and always paired with a word or badge so greyscale print still reads.
+- Header block: `.eyebrow` pill (topic/category) → h1 → subtitle. End with a muted `footer`.
 
 ## Structure
 
